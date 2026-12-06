@@ -18,12 +18,30 @@
 1. Connect to MySQL as the root user:
 
    ```bash
-   mysql -u root < library_schema.sql
-   mysql -u root < library_data.sql
    mysql -u root
    ```
 
-2. When prompted for a password, press `Enter`.
+2. Run the Schema and Data sql files.
+
+   *within the MySQL client*
+
+   ```bash
+   source library_schema.sql
+   source library_data.sql
+   ```
+
+3. Run pre-made sql queries (test, functional, and clientView) or run custom queries.
+
+   *within the MySQL client*
+
+   ```bash
+   source library_test.sql
+   source library_functional.sql
+   source library_clientView.sql
+   ```
+
+   Before running `library_clientView.sql`, change `SET @client_id = 1;` in that file to the client ID you want to view. 
+
 
 ## 1. Project Overview
 
@@ -50,7 +68,7 @@ The project will follow the process and contain all artifacts/designs of the dat
 * [x] Part 3: Conceptual Design (ER Diagram)
 * [x] Part 4: Logical Design
 * [x] Part 5: Physical Design and Data Population
-* [ ] Part 6: Project Demonstration
+* [x] Part 6: Project Demonstration
 
 ## 4. Repository Structure
 

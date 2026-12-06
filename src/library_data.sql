@@ -14,18 +14,18 @@ VALUES
 ;
 
 -- CLIENT (MembershipType must already exist in MEMBERSHIP)
-INSERT INTO CLIENT (ClientID, FirstName, LastName, Email, AccountStatus, FeesOwed, MembershipType)
+INSERT INTO CLIENT (ClientID, FirstName, LastName, Email, AccountStatus, MembershipType)
 VALUES 
-(1, 'Ethan', 'Marlowe', 'ethan.marlowe@example.com', 'Active', 0.00, 'Regular'),
-(2, 'Sophia', 'Whitaker', 'sophia.whitaker@example.com', 'Active', 5.00, 'Student'),
-(3, 'Lucas', 'Bennett', 'lucas.bennett@example.com', 'Active', 0.00, 'Senior'),
-(4, 'Amelia', 'Calloway', 'amelia.calloway@example.com', 'Active', 0.00, 'Student'),
-(5, 'Noah', 'Prescott', 'noah.prescott@example.com', 'Suspended', 15.00, 'Regular'),
-(6, 'Isabella', 'Monroe', 'isabella.monroe@example.com', 'Active', 0.00, 'Senior'),
-(7, 'Oliver', 'Hawthorne', 'oliver.hawthorne@example.com', 'Active', 3.00, 'Student'),
-(8, 'Charlotte', 'Winslow', 'charlotte.winslow@example.com', 'Active', 0.00, 'Regular'),
-(9, 'Henry', 'Ashford', 'henry.ashford@example.com', 'Active', 0.00, 'Senior'),
-(10, 'Grace', 'Ellington', 'grace.ellington@example.com', 'Active', 10.00, 'Student')
+(1, 'Ethan', 'Marlowe', 'ethan.marlowe@example.com', 'Active', 'Regular'),
+(2, 'Sophia', 'Whitaker', 'sophia.whitaker@example.com', 'Active', 'Student'),
+(3, 'Lucas', 'Bennett', 'lucas.bennett@example.com', 'Active', 'Senior'),
+(4, 'Amelia', 'Calloway', 'amelia.calloway@example.com', 'Active', 'Student'),
+(5, 'Noah', 'Prescott', 'noah.prescott@example.com', 'Suspended', 'Regular'),
+(6, 'Isabella', 'Monroe', 'isabella.monroe@example.com', 'Active', 'Senior'),
+(7, 'Oliver', 'Hawthorne', 'oliver.hawthorne@example.com', 'Active', 'Student'),
+(8, 'Charlotte', 'Winslow', 'charlotte.winslow@example.com', 'Active', 'Regular'),
+(9, 'Henry', 'Ashford', 'henry.ashford@example.com', 'Active', 'Senior'),
+(10, 'Grace', 'Ellington', 'grace.ellington@example.com', 'Active', 'Student')
 ;
 
 -- ITEM --
@@ -58,7 +58,7 @@ VALUES
 -- Magazines (ItemID 21-30)
 (21, 'Modern Living Quarterly', 'Available', 'None'),
 (22, 'Future Technology Review', 'Checked Out', 'None'),
-(23, 'The Creative Workshop', 'Available', 'None'),
+(23, 'The Creative Workshop', 'Reserved', 'None'),
 (24, 'Nature and Discovery', 'Checked Out', 'None'),
 (25, 'World Architecture Today', 'Available', 'None'),
 (26, 'Science Frontier Monthly', 'Available', 'Restricted'),
@@ -116,42 +116,42 @@ VALUES
 
 
 -- LOAN
-INSERT INTO LOAN (LoanID, ClientID, ItemID, CheckoutDate, DueDate, ReturnDate, FineAmount)
+INSERT INTO LOAN (LoanID, ClientID, ItemID, CheckoutDate, DueDate, ReturnDate)
 VALUES
 -- Client 1: Ethan Marlowe (Regular)
-(1, 1, 2, '2026-10-20', '2026-11-03', NULL, 80.00),
-(2, 1, 27, '2026-11-10', '2026-11-24', NULL, 0.00),
+(1, 1, 2, '2026-10-20', '2026-11-03', NULL),
+(2, 1, 27, '2026-11-10', '2026-11-24', NULL),
 
 -- Client 2: Sophia Whitaker (Student)
-(3, 2, 4, '2026-10-20', '2026-11-10', NULL, 27.00),
-(4, 2, 29, '2026-11-05', '2026-11-26', NULL, 0.00),
+(3, 2, 4, '2026-10-20', '2026-11-10', NULL),
+(4, 2, 29, '2026-11-05', '2026-11-26', NULL),
 
 -- Client 3: Lucas Bennett (Senior)
-(5, 3, 7, '2026-10-10', '2026-11-09', NULL, 30.00),
-(6, 3, 1, '2026-09-10', '2026-10-10', '2026-10-12', 6.00),
+(5, 3, 7, '2026-10-10', '2026-11-09', NULL),
+(6, 3, 1, '2026-09-10', '2026-10-10', '2026-10-12'),
 
 -- Client 4: Amelia Calloway (Student)
-(7, 4, 9, '2026-10-25', '2026-11-15', NULL, 12.00),
-(8, 4, 3, '2026-10-01', '2026-10-22', '2026-10-24', 6.00),
+(7, 4, 9, '2026-10-25', '2026-11-15', NULL),
+(8, 4, 3, '2026-10-01', '2026-10-22', '2026-10-24'),
 
 -- Client 5: Noah Prescott (Regular)
-(9, 5, 12, '2026-11-01', '2026-11-15', NULL, 20.00),
-(10, 5, 5, '2026-10-01', '2026-10-15', '2026-10-17', 10.00),
+(9, 5, 12, '2026-11-01', '2026-11-15', NULL),
+(10, 5, 5, '2026-10-01', '2026-10-15', '2026-10-17'),
 
 -- Client 6: Isabella Monroe (Senior)
-(11, 6, 14, '2026-10-25', '2026-11-24', NULL, 0.00),
+(11, 6, 14, '2026-10-25', '2026-11-24', NULL),
 
 -- Client 7: Oliver Hawthorne (Student)
-(12, 7, 17, '2026-11-05', '2026-11-26', NULL, 0.00),
+(12, 7, 17, '2026-11-05', '2026-11-26', NULL),
 
 -- Client 8: Charlotte Winslow (Regular)
-(13, 8, 19, '2026-11-10', '2026-11-24', NULL, 0.00),
+(13, 8, 19, '2026-11-10', '2026-11-24', NULL),
 
 -- Client 9: Henry Ashford (Senior)
-(14, 9, 22, '2026-11-01', '2026-12-01', NULL, 0.00),
+(14, 9, 22, '2026-11-01', '2026-12-01', NULL),
 
 -- Client 10: Grace Ellington (Student)
-(15, 10, 24, '2026-11-01', '2026-11-22', NULL, 0.00)
+(15, 10, 24, '2026-11-01', '2026-11-22', NULL)
 ;
 
 
@@ -163,9 +163,9 @@ VALUES
 (3,  3,  23, '2026-11-05', 'Ready'),
 (4,  4,  4,  '2026-11-07', 'Pending'),
 (5,  5,  15, '2026-11-10', 'Fulfilled'),
-(6,  6,  26, '2026-11-12', 'Ready'),
+(6,  6,  22, '2026-11-12', 'Pending'),
 (7,  7,  7,  '2026-11-15', 'Pending'),
 (8,  8,  18, '2026-11-17', 'Expired'),
 (9,  9,  29, '2026-11-19', 'Pending'),
-(10, 10, 10, '2026-11-21', 'Pending')
+(10, 10, 22, '2026-11-21', 'Pending')
 ;

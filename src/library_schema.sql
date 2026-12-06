@@ -1,15 +1,18 @@
--- mysql -u root 
+-- mysql -u root
 -- mysql> source library_schema.sql;
-
+--
 -- OR
-
+--
 -- mysql -u root < library_schema.sql
-
 -- ----------------------------------
+
 CREATE DATABASE IF NOT EXISTS library_db;
 USE library_db;
 
--- DROP TABLES (for re-running the database creation)
+-- DROP TABLES and VIEWS (for re-running the database creation)
+DROP VIEW IF EXISTS CLIENT_WITH_FEES;
+DROP VIEW IF EXISTS LOAN_WITH_FINES;
+
 DROP TABLE IF EXISTS RESERVATION;
 DROP TABLE IF EXISTS LOAN;
 DROP TABLE IF EXISTS CLIENT;
@@ -28,7 +31,7 @@ CREATE TABLE ITEM (
 
     PRIMARY KEY (ItemID),
     CONSTRAINT check_item_availability 
-        CHECK (AvailabilityStatus IN ('Available', 'Checked Out')),
+        CHECK (AvailabilityStatus IN ('Available', 'Checked Out', 'Reserved')),
     CONSTRAINT check_item_restricted 
         CHECK (Restricted IN ('None', 'Restricted'))
 );
@@ -101,7 +104,6 @@ CREATE TABLE CLIENT (
     LastName VARCHAR(50) NOT NULL,
     Email VARCHAR(250),
     AccountStatus VARCHAR(20) NOT NULL DEFAULT 'Active',
-    FeesOwed DECIMAL(7,2) NOT NULL DEFAULT 0.00,
     MembershipType VARCHAR(10) NOT NULL,
 
     PRIMARY KEY (ClientID),
@@ -110,8 +112,7 @@ CREATE TABLE CLIENT (
         ON DELETE RESTRICT ON UPDATE CASCADE,
     
     CONSTRAINT check_client_status
-        CHECK (AccountStatus IN ('Active', 'Suspended', 'Expired')),
-    CONSTRAINT check_client_fees CHECK (FeesOwed >= 0)
+        CHECK (AccountStatus IN ('Active', 'Suspended', 'Expired'))
 );
  
 -- LOAN (relational entity; CLIENT borrows ITEM)
@@ -122,7 +123,6 @@ CREATE TABLE LOAN (
     CheckoutDate DATE NOT NULL,
     DueDate DATE NOT NULL,
     ReturnDate DATE NULL,
-    FineAmount DECIMAL(7,2) NOT NULL DEFAULT 0.00,
 
     PRIMARY KEY (LoanID),
     CONSTRAINT fk_loan_client
@@ -132,8 +132,7 @@ CREATE TABLE LOAN (
         FOREIGN KEY (ItemID) REFERENCES ITEM (ItemID)
         ON DELETE RESTRICT ON UPDATE CASCADE,
     CONSTRAINT check_loan_dates
-        CHECK (DueDate >= CheckoutDate AND (ReturnDate IS NULL OR ReturnDate >= CheckoutDate)),
-    CONSTRAINT check_loan_fine CHECK (FineAmount >= 0)
+        CHECK (DueDate >= CheckoutDate AND (ReturnDate IS NULL OR ReturnDate >= CheckoutDate))
 );
  
 -- RESERVATION (relational entity; CLIENT reserves ITEM)
@@ -156,3 +155,20 @@ CREATE TABLE RESERVATION (
         CHECK (ReservationStatus IN ('Pending', 'Ready', 'Expired', 'Fulfilled'))
 );
  
+-- Live fine for each loan: accrues until returned, then stops at ReturnDate.
+CREATE VIEW LOAN_WITH_FINES AS
+SELECT l.LoanID, l.ClientID, l.ItemID, l.CheckoutDate, l.DueDate, l.ReturnDate,
+       GREATEST(DATEDIFF(COALESCE(l.ReturnDate, CURDATE()), l.DueDate), 0)
+           * m.DailyFine AS FineAmount
+FROM LOAN l
+JOIN CLIENT c ON c.ClientID = l.ClientID
+JOIN MEMBERSHIP m ON m.MembershipType = c.MembershipType;
+
+-- Fees include fines from all loans, including late loans that have been returned.
+CREATE VIEW CLIENT_WITH_FEES AS
+SELECT c.ClientID, c.FirstName, c.LastName, c.Email, c.AccountStatus,
+       (SELECT COALESCE(SUM(l.FineAmount), 0.00)
+        FROM LOAN_WITH_FINES l
+        WHERE l.ClientID = c.ClientID) AS FeesOwed,
+       c.MembershipType
+FROM CLIENT c;
