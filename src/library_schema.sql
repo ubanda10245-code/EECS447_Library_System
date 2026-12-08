@@ -9,7 +9,7 @@
 CREATE DATABASE IF NOT EXISTS library_db;
 USE library_db;
 
--- DROP TABLES and VIEWS (for re-running the database creation)
+-- DROP TABLES and VIEWS
 DROP VIEW IF EXISTS CLIENT_WITH_FEES;
 DROP VIEW IF EXISTS LOAN_WITH_FINES;
 

@@ -18,6 +18,7 @@
 1. Connect to MySQL as the root user:
 
    ```bash
+   cd src
    mysql -u root
    ```
 
@@ -30,17 +31,31 @@
    source library_data.sql
    ```
 
-3. Run pre-made sql queries (test, functional, and clientView) or run custom queries.
+3. Run the test script and selected demo scripts, or run custom queries.
 
    *within the MySQL client*
 
    ```bash
    source library_test.sql
-   source library_functional.sql
-   source library_clientView.sql
+   source demo/add_book_item.sql
+   source demo/add_digitalMedia_item.sql
+   source demo/add_magazine_item.sql
+   source demo/make_loan.sql
+   source demo/make_reservation.sql
+   source demo/return_loan.sql
+   source demo/search_item.sql
+   source demo/client_view.sql
+   source demo/overdue_loans.sql
+   source demo/item_summary.sql
+   source demo/client_activity.sql
+   \q
    ```
 
-   Before running `library_clientView.sql`, change `SET @client_id = 1;` in that file to the client ID you want to view. 
+   Some of the `.sql` files in the demo folder have variables that you can adjust to change the output of the queries. For example you can change the `@client_id` to get a different user view.
+
+   The some demo `.sql` files that add items, create loans, make reservations, or more change the database. The order of execution of the files and what values you use for variables vary the output of different queries.
+
+   The `invalid_input_tests.sql` file is intended to test database constraints using invalid operations; the errors are expected as the output.
 
 
 ## 1. Project Overview
@@ -73,4 +88,5 @@ The project will follow the process and contain all artifacts/designs of the dat
 ## 4. Repository Structure
 
 * `docs/` — design documents and deliverables (vision statement, ER diagrams, logical design)
-* `src/` - SQL files and Physical Database design
+* `src/` - SQL files for the Physical Database design
+* `src/demo/` - SQL files used for showing the functionality of the database
