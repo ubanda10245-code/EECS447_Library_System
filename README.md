@@ -13,6 +13,23 @@
 * [3. Project Status](#3-project-status)
 * [4. Repository Structure](#4-repository-structure)
 
+## Required installation
+
+* MySQL installation
+
+## Install MySQL
+
+**Windows:** Link to [MySQL Community Server](https://dev.mysql.com/downloads/mysql/).
+
+**MacOS:** Link to [MySQL Community Server](https://dev.mysql.com/downloads/mysql/) or use
+
+```bash
+brew install mysql
+brew services start mysql
+```
+
+Link to [Homebrew Formulae](https://formulae.brew.sh/formula/mysql) for more information on the `brew` install
+
 ## How to run
 
 1. Connect to MySQL as the root user:
